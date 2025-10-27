@@ -97,47 +97,81 @@ const Home = () => {
       <main className="flex-grow">
         {meme === null ? (
           <>
-            <Temp temp={currentMemes} setMeme={setMeme} />
-            <div className="pagination flex items-center justify-center mb-20 gap-1 px-4">
-              <button
-                className="bg-gray-800 text-gray-300 px-4 py-2 border border-gray-600 rounded-lg cursor-pointer hover:bg-gray-700 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
-                onClick={prevPage}
-                disabled={currentPage === 1}
-              >
-                Previous
-              </button>
+            {filteredMemes.length === 0 ? (
+              <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
+                <div className="text-center max-w-md">
+                  <svg
+                    className="mx-auto h-24 w-24 text-gray-400 mb-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <h3 className="text-2xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    No memes found
+                  </h3>
+                  <p className="text-gray-500 dark:text-gray-400 mb-6">
+                    We couldn't find any memes matching "{searchQuery}". Try a different search term.
+                  </p>
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200"
+                  >
+                    Clear Search
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <Temp temp={currentMemes} setMeme={setMeme} />
+                <div className="pagination flex items-center justify-center mb-20 gap-1 px-4">
+                  <button
+                    className="bg-gray-800 text-gray-300 px-4 py-2 border border-gray-600 rounded-lg cursor-pointer hover:bg-gray-700 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                    onClick={prevPage}
+                    disabled={currentPage === 1}
+                  >
+                    Previous
+                  </button>
 
-              {renderPagination().map((page, index) => (
-                <React.Fragment key={`page-${index}-${page}`}>
-                  {page === '...' ? (
-                    <span className="text-gray-400 px-3 py-2 text-sm">...</span>
-                  ) : (
-                    <button
-                      className={`px-4 py-2 min-w-[44px] border rounded-lg cursor-pointer transition-all duration-300 font-bold text-sm ${
-                        currentPage === page
-                          ? 'active bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 text-white border-blue-400 shadow-lg shadow-blue-500/60 transform scale-110'
-                          : 'bg-gray-800 text-gray-300 border-gray-600 hover:bg-gray-700 hover:text-white hover:border-gray-500 hover:scale-105'
-                      }`}
-                      onClick={() => paginate(page)}
-                      style={currentPage === page ? {
-                        boxShadow: '0 4px 20px rgba(37, 99, 235, 0.6), 0 0 0 2px rgba(59, 130, 246, 0.4)',
-                        background: 'linear-gradient(135deg, #3b82f6, #2563eb, #1d4ed8)'
-                      } : {}}
-                    >
-                      {page}
-                    </button>
-                  )}
-                </React.Fragment>
-              ))}
+                  {renderPagination().map((page, index) => (
+                    <React.Fragment key={`page-${index}-${page}`}>
+                      {page === '...' ? (
+                        <span className="text-gray-400 px-3 py-2 text-sm">...</span>
+                      ) : (
+                        <button
+                          className={`px-4 py-2 min-w-[44px] border rounded-lg cursor-pointer transition-all duration-300 font-bold text-sm ${currentPage === page
+                              ? 'active bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 text-white border-blue-400 shadow-lg shadow-blue-500/60 transform scale-110'
+                              : 'bg-gray-800 text-gray-300 border-gray-600 hover:bg-gray-700 hover:text-white hover:border-gray-500 hover:scale-105'
+                            }`}
+                          onClick={() => paginate(page)}
+                          style={currentPage === page ? {
+                            boxShadow: '0 4px 20px rgba(37, 99, 235, 0.6), 0 0 0 2px rgba(59, 130, 246, 0.4)',
+                            background: 'linear-gradient(135deg, #3b82f6, #2563eb, #1d4ed8)'
+                          } : {}}
+                        >
+                          {page}
+                        </button>
+                      )}
+                    </React.Fragment>
+                  ))}
 
-              <button
-                className="bg-gray-800 text-gray-300 px-4 py-2 border border-gray-600 rounded-lg cursor-pointer hover:bg-gray-700 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
-                onClick={nextPage}
-                disabled={currentPage === Math.ceil(filteredMemes.length / itemsPerPage)}
-              >
-                Next
-              </button>
-            </div>
+                  <button
+                    className="bg-gray-800 text-gray-300 px-4 py-2 border border-gray-600 rounded-lg cursor-pointer hover:bg-gray-700 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                    onClick={nextPage}
+                    disabled={currentPage === Math.ceil(filteredMemes.length / itemsPerPage)}
+                  >
+                    Next
+                  </button>
+                </div>
+              </>
+            )}
           </>
         ) : (
           <>
